@@ -357,7 +357,7 @@ def _dim_D(doc):
         d3 = 1.5
     else:
         d3 = 0
-    checks.append(_chk("D3", "句长(平均 15~20 词)", 3, d3, "平均 %.1f 词/句" % avg))
+    checks.append(_chk("D3", "句长(理想 15~20 词,12~30 词满分)", 3, d3, "平均 %.1f 词/句" % avg))
 
     if 800 <= wc <= 1500:
         d4, n4 = 4, ""
@@ -625,8 +625,10 @@ def _weakest(dims):
     rows = []
     for d in dims:
         for c in d["checks"]:
-            # unknown 是没测,不是最弱项,不进待补清单
-            if c["weight"] > 0 and c["status"] != "unknown":
+            # unknown 是没测,不是最弱项,不进待补清单;
+            # 满分项没有可修的,弱项不足 5 个时也不拿来凑数
+            if (c["weight"] > 0 and c["status"] != "unknown"
+                    and c["earned"] < c["weight"]):
                 rows.append((c["earned"] / c["weight"], d["key"], c))
     rows.sort(key=lambda r: r[0])
     return [{"dim": k, "id": c["id"], "name": c["name"],

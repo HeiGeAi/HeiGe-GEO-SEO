@@ -65,6 +65,13 @@ class TestUnknownExcluded(unittest.TestCase):
         r = scoring.score_document(_doc(BODY), llms_text="# 站点\n")
         self.assertNotIn("B4", [w["id"] for w in r["weakest"]])
 
+    def test_full_marks_not_in_weakest(self):
+        # 弱项不足 5 个时,满分项不该被拿来凑「最该先修」清单
+        r = scoring.score_document(_doc(BODY), llms_text="# 站点\n")
+        self.assertTrue(r["weakest"])
+        for w in r["weakest"]:
+            self.assertLess(w["earned"], w["weight"], w["id"])
+
     def test_b4_still_fails_when_robots_lacks_sitemap(self):
         # 提供了 robots 且确实没声明 Sitemap:照旧 fail,unknown 只给缺输入
         r = scoring.score_document(_doc(BODY), robots_text="User-agent: *\nAllow: /\n")

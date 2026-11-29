@@ -142,7 +142,10 @@ def cmd_score(args):
         for v in result["vetoes"]:
             print("   ! " + v)
     print("-" * 56)
-    print("最该先修的 5 项:")
+    if result["weakest"]:
+        print("最该先修的 %d 项:" % len(result["weakest"]))
+    else:
+        print("最该先修的项: 无(已测项全部满分)")
     for w in result["weakest"]:
         print("   %s/%s %s  %.1f/%d  %s" % (w["dim"], w["id"], w["name"],
                                             w["earned"], w["weight"], w["note"]))
