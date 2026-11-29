@@ -5,7 +5,7 @@
 ![Agents](https://img.shields.io/badge/Agents-Claude%20Code%20·%20Codex%20·%20OpenClaw%20·%20Hermes-blue)
 ![Market](https://img.shields.io/badge/Market-China%20First-red)
 ![Python](https://img.shields.io/badge/Python-stdlib%20only-yellow)
-![Tests](https://img.shields.io/badge/tests-447%20passing-brightgreen)
+![Tests](https://img.shields.io/badge/tests-469%20passing-brightgreen)
 
 > 中国市场优先的 GEO(生成式引擎优化)+ SEO 内容优化系统。让你的内容和网页被豆包、通义千问、DeepSeek、文心、腾讯元宝、ChatGPT、Perplexity、Claude、Gemini 抓取并引用。
 >
@@ -84,7 +84,7 @@ python3 scripts/geo_cli.py compare --input mine.html --competitor-page "竞品::
 
 HTML 作战手册静态零脚本可打印(瓶颈定位卡片 + 评分条 + 信源分层 + 监测)。`compare` 给综合分排名和你落后的差距要素,差距最大优先、只补真实素材。
 
-**v1.8 旗舰 `playbook`:一条命令出完整 GEO 作战手册。从工具箱收口成产品。你不用学 29 个命令,先跑这一条。**
+**v1.8 旗舰 `playbook`:一条命令出完整 GEO 作战手册。从工具箱收口成产品。你不用学 30 个命令,先跑这一条。**
 
 ```bash
 # 一键作战手册:八层瓶颈定位 + 诊断 + 信源策略 + 逐段改写指引 + 监测采集 + 跨层 ROI 行动清单
@@ -182,7 +182,7 @@ python3 scripts/geo_cli.py llms --site "问问黑哥" --summary "AI 落地实战
 ```
 
 预期输出说明:
-- `score`:打印总分、档位、GEO/SEO 分、各维度得分与最该先修的 5 项(示例页输出总分 `87 / 100`,档位 `优`)。
+- `score`:打印总分、档位、GEO/SEO 分、各维度得分与最该先修的项(最多 5 项,满分项不列;示例页输出总分 `87 / 100`,档位 `优`)。
 - `llms`:按标准 `llms.txt` 格式输出站点标题、摘要与 `## Docs` 链接列表,包含示例里的 `Documentation`、`About`、`FAQ` 名称与对应 URL(省略描述的行只渲染 `- [名称](URL)`).
 
 ## 跑通案例
@@ -195,9 +195,9 @@ cd cases && python3 run_cases.py
 
 | 案例 | 优化前 | 优化后 | 提升 |
 |---|---|---|---|
-| 出海 SaaS 落地页 | 15 (危急) | 48 (待优化) | +33 |
-| 国内公众号深度文 | 43 (待优化) | 67 (待优化) | +24 |
-| 国内产品页 | 41 (待优化) | 62 (待优化) | +21 |
+| 出海 SaaS 落地页 | 15 (危急) | 50 (待优化) | +35 |
+| 国内公众号深度文 | 43 (待优化) | 70 (良) | +27 |
+| 国内产品页 | 41 (待优化) | 65 (待优化) | +24 |
 
 每个案例的 output/ 里有基线评分、生成的 robots/schema/llms、注入后复评和发布建议。
 
@@ -224,20 +224,25 @@ python3 build.py
 source/                 # canonical 单源(唯一真相)
   SKILL.md              # 主技能定义(中英双触发)
   manifest.json         # 元数据,驱动转译
-  knowledge/            # 四大知识库
+  knowledge/            # 八个知识库
     01-llm-landscape.md       大模型分类
     02-crawler-logic.md       抓取逻辑(中国优先)
     03-publishing-channels.md 发布曝光
     04-webpage-architecture.md 网页架构
+    05-engine-differences.md  引擎差异矩阵
+    06-ai-visibility-measurement.md AI 可见度度量
+    07-global-scenario.md     海外全球场景
+    08-content-engineering.md 内容工程(八层机制)
   methodology/
     geo-methods.md      # GEO 9 方法 + 排名分流 + 合规红线
     scoring-card.md     # 6 维 22 项评分卡
+    content-engineering-scorecard.md  # 内容工程 11 要素评分卡
   workflow/stages.md    # 十阶段工作流 + 2 人工 checkpoint
   templates/            # 四个交付模板
 scripts/                # 零依赖 Python 工具(打分器 + 生成器 + CLI)
 adapters/               # 转译产物(build.py 生成)
 cases/                  # 案例集 + 跑全流程驱动
-tests/                  # 44 个单元测试
+tests/                  # 469 个单元测试
 build.py / validate.py  # 构建链 + 完整性自检
 ```
 
@@ -285,7 +290,7 @@ python3 scripts/geo_cli.py llms   --site "Acme" --summary "..." --links tests/fi
 ```
 
 Expected output:
-- `score`: prints the total score (`87 / 100`), grade, GEO/SEO breakdown, dimension checks, and top 5 weakest items.
+- `score`: prints the total score (`87 / 100`), grade, GEO/SEO breakdown, dimension checks, and up to 5 weakest items (checks at full marks are not listed).
 - `llms`: prints Markdown `llms.txt` with the `# Acme` header, summary quote, and `## Docs` entries including `Documentation`, `About`, and `FAQ` with their URLs (lines without a description render without a trailing `: ...`).
 
 ### Compatible with all AI agent runtimes
