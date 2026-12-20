@@ -159,7 +159,7 @@ def generate(doc, brand, category, engines=None, roots=None, content_type=None,
 
 def render_markdown(pb):
     o = ["# GEO 作战手册:%s" % (pb["brand"] or pb["category"] or "目标站点"), ""]
-    o.append("> 市场: %s | 目标引擎: %s | 本手册离线确定性生成,工具开源 MIT" % (
+    o.append("> 市场: %s | 目标引擎: %s | 本手册离线确定性生成,工具许可 MITNC-1.0" % (
         pb["market"], "、".join(pb["target_engines"]) or "(未指定)"))
     o.append("")
 
@@ -385,7 +385,7 @@ ul.prompts{columns:2;font-size:13px;color:#555;margin:6px 0}
 @media print{body{background:#fff}.card,.hero{box-shadow:none;border:1px solid #eee}ul.prompts{columns:1}}
 </style></head><body>
 <h1>GEO 作战手册 · %(title)s</h1>
-<div class="meta">市场 %(market)s · 目标引擎 %(engines)s · 离线确定性生成 · HeiGe-GEO-SEO 开源 MIT</div>
+<div class="meta">市场 %(market)s · 目标引擎 %(engines)s · 离线确定性生成 · HeiGe-GEO-SEO 许可 MITNC-1.0</div>
 
 <div class="hero">
 <div class="lab">八层瓶颈定位 · 先看这里</div>

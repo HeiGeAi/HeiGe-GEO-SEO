@@ -161,6 +161,9 @@ def build():
         shutil.copy2(os.path.join(SOURCE, "manifest.json"),
                      os.path.join(pkg, "manifest.json"))
 
+        # Each standalone adapter must carry the full license.
+        shutil.copy2(os.path.join(ROOT, "LICENSE"), os.path.join(pkg, "LICENSE"))
+
         # 5) per-adapter install note
         with open(os.path.join(pkg, "INSTALL.md"), "w", encoding="utf-8") as fh:
             fh.write(install_note(adapter, manifest))

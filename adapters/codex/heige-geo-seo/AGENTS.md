@@ -236,4 +236,4 @@ HTML 作战手册静态零脚本可打印(瓶颈卡片+评分条+信源分层+�
 
 ---
 
-兼容 Claude Code / Codex / OpenClaw / Hermes,由单源转译。开源协议 MIT。
+兼容 Claude Code / Codex / OpenClaw / Hermes,由单源转译。原创部分适用 MITNC-1.0，此前的 MIT 版本及第三方内容保留原许可。
