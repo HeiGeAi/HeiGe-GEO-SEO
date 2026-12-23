@@ -96,7 +96,7 @@ class TestInternalLinksRelativeResolution(unittest.TestCase):
 
     def test_non_http_scheme_skipped(self):
         # tel:/mailto:/javascript: 不该被当成相对路径解析
-        for href in ["tel:+8612345678", "mailto:a@b.com", "javascript:void(0)"]:
+        for href in ["tel:+8612345678", "mailto:sample@example.com", "javascript:void(0)"]:
             self.assertIsNone(internal_links._norm(href, set(), base="/page"), href)
 
 
