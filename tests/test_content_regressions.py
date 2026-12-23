@@ -14,6 +14,19 @@ class ContentRegressions(unittest.TestCase):
     def run_cli(self, *args, cwd=None):
         return subprocess.run([sys.executable, str(CLI), *map(str,args)], cwd=cwd or ROOT, text=True, capture_output=True)
 
+    def test_cwv_rejects_invalid_flags_and_psi_values(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            psi = pathlib.Path(tmp) / "metrics.json"
+            psi.write_text('{"lcp": 1.5, "inp": false, "cls": 0.1}')
+            for args, name in [(("--lcp", "-1"), "lcp"), (("--inp", "inf"), "inp"),
+                               (("--cls", "nan"), "cls"), (("--psi", psi), "inp")]:
+                with self.subTest(args=args):
+                    r = self.run_cli("cwv", *args)
+                    self.assertEqual(r.returncode, 2, r.stderr)
+                    self.assertEqual(r.stdout, "")
+                    self.assertIn(name, r.stderr)
+                    self.assertNotIn("Traceback", r.stderr)
+
     def test_faq_file_is_atomic_and_line_numbered(self):
         with tempfile.TemporaryDirectory() as tmp:
             f = pathlib.Path(tmp)/'qa.txt'

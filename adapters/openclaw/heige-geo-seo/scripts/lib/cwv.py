@@ -5,6 +5,8 @@ PageSpeed Insights),工具不臆造:你把 PSI 或 CrUX 的数值喂进来,这�
 纯标准库,诚实边界。
 """
 
+import math
+
 _THRESHOLDS = {
     "lcp": (2.5, 4.0, "s", "最大内容绘制,首屏主内容多快出现"),
     "inp": (200, 500, "ms", "交互到下次绘制,点击多快有反馈"),
@@ -24,6 +26,9 @@ def assess(metrics):
             if overall != "poor":
                 overall = "unknown"
             continue
+        # JSON booleans are not measurements, even though bool subclasses int.
+        if type(v) not in (int, float) or v < 0 or (isinstance(v, float) and not math.isfinite(v)):
+            raise ValueError(f"{k} 必须是有限的非负数")
         if v <= good:
             rating = "good"
         elif v <= poor:

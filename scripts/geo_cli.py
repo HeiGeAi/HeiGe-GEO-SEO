@@ -597,7 +597,10 @@ def cmd_cwv(args):
             metrics["inp"] = args.inp
         if args.cls is not None:
             metrics["cls"] = args.cls
-    result = cwvlib.assess(metrics)
+    try:
+        result = cwvlib.assess(metrics)
+    except ValueError as error:
+        raise _BadInput(str(error)) from error
     print(json.dumps(result, ensure_ascii=False, indent=2))
     return 0
 

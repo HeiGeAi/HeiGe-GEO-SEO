@@ -97,6 +97,16 @@ class TestInternalLinks(unittest.TestCase):
 
 
 class TestCwv(unittest.TestCase):
+    def test_invalid_measurements_cannot_earn_a_rating(self):
+        for name in ("lcp", "inp", "cls"):
+            for bad in (-0.1, float("inf"), float("nan"), True, "0", [], {}):
+                with self.subTest(name=name, bad=bad), self.assertRaisesRegex(ValueError, name):
+                    cwv.assess({name: bad})
+
+    def test_zero_and_good_thresholds_are_valid(self):
+        for metrics in ({"lcp": 0, "inp": 0, "cls": 0}, {"lcp": 2.5, "inp": 200, "cls": 0.1}):
+            self.assertEqual(cwv.assess(metrics)["overall"], "good")
+
     def test_good(self):
         r = cwv.assess({"lcp": 2.0, "inp": 100, "cls": 0.05})
         self.assertEqual(r["overall"], "good")
